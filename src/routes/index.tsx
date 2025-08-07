@@ -20,9 +20,7 @@ export function AppRoutes() {
   return (
     <AppShell padding="md">
       <AppShell.Main>
-        <Container size="md">
-          {element}
-        </Container>
+        <Container size="md">{element}</Container>
       </AppShell.Main>
     </AppShell>
   );

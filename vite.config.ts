@@ -19,7 +19,7 @@ export default defineConfig({
       'react-redux',
       'react-error-boundary',
       'react-router-dom',
-      'react-dom/client'
+      'react-dom/client',
     ],
   },
 });

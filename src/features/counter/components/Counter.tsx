@@ -1,9 +1,9 @@
-import { 
-  increment, 
-  decrement, 
-  incrementByAmount, 
-  reset, 
-  selectCount 
+import {
+  increment,
+  decrement,
+  incrementByAmount,
+  reset,
+  selectCount,
 } from '@/features/counter/store/counter.slice';
 import { useAppDispatch, useAppSelector } from '@/shared/store/types';
 import { Button, Group, NumberInput, Paper, Text, Title } from '@mantine/core';
@@ -20,24 +20,21 @@ export function Counter() {
       <Title order={2} ta="center" mb="lg">
         Counter Demo
       </Title>
-      
+
       <Text size="xl" ta="center" mb="lg">
         Current value: <strong>{count}</strong>
       </Text>
 
       <Group justify="center" mb="lg">
-        <Button 
+        <Button
           leftSection={<IconMinus size={16} />}
           onClick={() => dispatch(decrement())}
           variant="outline"
         >
           -1
         </Button>
-        
-        <Button 
-          leftSection={<IconPlus size={16} />}
-          onClick={() => dispatch(increment())}
-        >
+
+        <Button leftSection={<IconPlus size={16} />} onClick={() => dispatch(increment())}>
           +1
         </Button>
       </Group>
@@ -50,16 +47,13 @@ export function Counter() {
           max={100}
           w={120}
         />
-        <Button 
-          onClick={() => dispatch(incrementByAmount(incrementAmount))}
-          variant="light"
-        >
+        <Button onClick={() => dispatch(incrementByAmount(incrementAmount))} variant="light">
           Add Amount
         </Button>
       </Group>
 
       <Group justify="center">
-        <Button 
+        <Button
           leftSection={<IconRefresh size={16} />}
           onClick={() => dispatch(reset())}
           color="red"

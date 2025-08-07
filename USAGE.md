@@ -5,6 +5,7 @@
 Этот boilerplate содержит минимальную, но полнофункциональную настройку для React приложения с:
 
 ### Основные технологии
+
 - **React 19** с TypeScript
 - **Redux Toolkit** для управления состоянием
 - **Mantine 7** как UI библиотека
@@ -13,7 +14,9 @@
 - **Tailwind CSS** для стилизации
 
 ### Демо фича
+
 Включен простой **Counter** компонент, который демонстрирует:
+
 - Создание Redux slice с actions и selectors
 - Использование типизированных хуков Redux
 - Интеграцию с Mantine UI компонентами
@@ -40,6 +43,7 @@ src/
 ## Как добавить новую фичу
 
 1. **Создайте папку фичи:**
+
 ```
 src/features/my-feature/
 ├── components/
@@ -48,19 +52,27 @@ src/features/my-feature/
 ```
 
 2. **Создайте Redux slice:**
+
 ```typescript
 // src/features/my-feature/store/my-feature.slice.ts
 import { createSlice } from '@reduxjs/toolkit';
 
 export const myFeatureSlice = createSlice({
   name: 'myFeature',
-  initialState: { /* ваше состояние */ },
-  reducers: { /* ваши actions */ },
-  selectors: { /* ваши selectors */ },
+  initialState: {
+    /* ваше состояние */
+  },
+  reducers: {
+    /* ваши actions */
+  },
+  selectors: {
+    /* ваши selectors */
+  },
 });
 ```
 
 3. **Добавьте slice в store:**
+
 ```typescript
 // src/shared/store/index.ts
 import { myFeatureSlice } from '@/features/my-feature/store/my-feature.slice';
@@ -72,6 +84,7 @@ export const rootReducer = combineSlices({
 ```
 
 4. **Создайте компоненты:**
+
 ```typescript
 // src/features/my-feature/components/MyComponent.tsx
 import { useAppSelector, useAppDispatch } from '@/shared/store/types';
@@ -79,7 +92,7 @@ import { useAppSelector, useAppDispatch } from '@/shared/store/types';
 export function MyComponent() {
   const data = useAppSelector(/* ваш selector */);
   const dispatch = useAppDispatch();
-  
+
   return (
     // ваш JSX с Mantine компонентами
   );
@@ -89,6 +102,7 @@ export function MyComponent() {
 ## Полезные паттерны
 
 ### Использование Mantine компонентов
+
 ```typescript
 import { Button, Paper, Title, Group } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
@@ -104,6 +118,7 @@ import { IconPlus } from '@tabler/icons-react';
 ```
 
 ### Работа с Redux
+
 ```typescript
 // В компоненте
 const data = useAppSelector(selectMyData);
@@ -115,6 +130,7 @@ const handleClick = () => {
 ```
 
 ### Навигация
+
 ```typescript
 import { Link } from 'react-router-dom';
 
@@ -126,6 +142,7 @@ import { Link } from 'react-router-dom';
 ## Расширение
 
 Этот boilerplate легко расширяется:
+
 - Добавьте новые фичи в `src/features/`
 - Создайте новые страницы в `src/pages/`
 - Добавьте роуты в `src/routes/index.tsx`
